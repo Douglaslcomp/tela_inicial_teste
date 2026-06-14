@@ -1,98 +1,74 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import{View, Text, Image, StyleSheet, TouchableOpacity} from "react-native";
+import{useState} from "react";
+import{Link} from "expo-router";
+export default function HomeScreen(){
+  const [contador, setContador] = useState(0);
+  const [add, setAdd] = useState(0);
+  return(
+    <View style={style.container}>
+      <Link href={"/noticias"}>
+            <Image style={style.imagem} source={{uri:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxATEhAQEBAVEBAVGSAbGRUVGRscEBAWIB0iIiAdHx8kKDQsJCYxJx8fLTstMT1AMDBEIytKQD8uNzQ5MEABCgoKDg0OFhAOFSsZFRkrKzctKzcrKzcrNysrNy04NzMrODc3MTI3LS04LSsrKysrKzcrKy0rKysrKysrNysrK//AABEIAMgAyAMBIgACEQEDEQH/xAAcAAAABwEBAAAAAAAAAAAAAAAAAQIDBAUGBwj/xABKEAABAwEEBgYGBggFAwUBAAABAAIRAwQSITEFQVFhcZEGEyKBodEHMlKxwfAUI1OSsuEVQmJjcoKi0iUzQ3PxNIPiFiRkk8II/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QAJBEAAgICAgEFAAMAAAAAAAAAAAECEQMSITFBBCIyUXETQmH/2gAMAwEAAhEDEQA/AJFLQ9D7Jp7gpTNFUPsWfdCdo2S0ECI5FPtsVX9aqBwElcdmlAp6No3cKNPP2B5J6no6l9lT+6PJFXsj+r7NUh16bx2AZQOO1Cz2APAPWvI4o/ljtp5IdXVkhmjKP2VP7o8k43Rtn106X3WpLNE09ZceJUmnomlsJ7ytbYxk2CyjNtEdzUxVstj9ml3NHkrMaMpexPeUDYKWqm3kjkDPVaFkn1Gfc/JLpusQw6ppO5gV79EbqaOSU2gNgQrDgpw+y6rLP/baiimcrEO9gHwV+1sIOKvkXBnnWecrHSA3tHkmn2V2qyUfutWicmyyckgM2+w1D/oUR/KPzTR0PUcYDaXcxv8AatK5rdeO4eajV7QwZua0bJhAyqHR+ndLS9l+QcGC6InCe/wUep0bYPWDeIaMVY1NI0BnWp/eCbGm6DcRXZzBnuSGVx6P0PZB/lb5Iv0HZxnTBUupp6yHOoAdrQSOSBtbXY0z1rTrZjHEZjvCBldR0TQa8ltNsEaxPvWW6V2mn1paxjQ2mIMNGJ1rSVdLMuVHsMnIYH1uCwlSzvqVLoa52txgpCH+j+jBVfec0EZnDkFtqOjaP2TPuhUdjtAs7Q003fxHAOO5TmdJWjKnzd+Sl2xl5S0ZR+yZ90IKk/8AV0ZMaP5kEUBrbVahTwqvFPcTEqIdP2QZ1h3An4KwGmTBbVpXgc4y5KttehdGV5kGg462Es8MvBSuB8MVaOkVkNL/ADHXSSJa0zMBCxdJbIG3GF5uiYjtHbHvVRaugLurc2z2rrJcHAPJwEEESJ2jUFnq3Rm20jJpP7ON5hvAb5GSFCG23kjRXdG3PTiyjJlU9zfNNu9INIZUHnvCwGk7CHsdUaIePXaPFwGzbsTXR2yg0wTjitPAHQn+kMfq2bm/8kw/p9WPq2do4klU9nsI2R3LUdF6jKBqOc0OvCACJ1pWHBU1OnNq1UaY4h3molXpzbNlNvBp811OjZmOa13UUhIBi4MJCX9Db9lS+4FpqwtHIj0ytzvVqAcGD4hOUNI6UrGG1HnfDWtHfAXVrrBkKQ/lalseT6pYY2AYI1YbI5e59qZjUtNWs/2Kb7tMcXZ8lA0hbLdVMF7mt1Na43R4yeJkrrz6rhm5reICMVXnJ3JqNWGyOIPsdc53jxJTRsNX2TyK7m6s4ZuI7vyRMrE5VAeEI1YtkcctXRy0MpMrDtXiBcaCXiQTiO5QP0Va9VCqeFN3ku09S5rzUNQxsgAc06a+E3nEbgT7gs8UZ17+xKZw/wDQdvJws1eP9t3krrovoO3MqXnUKzZIEua4Ya/guqmqdr/uu8kphBmHkxnjlxWmobIzT9FVX+vRJPtRj8/MKBZeitQVKjhSImImIPA+YC2TXNOTieBJQlsxeg7CcUaBuc+6T9ErZVFIUqN66TPaaIy2lUQ9H2kfsB/9jPNddq1abcHPa07C4BCnUpmbpDv4cfcjQexyVvo80h9k0fzs80S6zbsKNVwF0hjiO4FEjUNjIFo9U0ur/muT3D/jek1YEXiCP2o94w5wtI4CMjwhQ+pAEU3Bv7OY5ZrMqkUbajM6bnAj2Jw5JdHStoafXvD940+/BWFosToBZda4bPVPdqUapXeARUp3T7QlzPASO/mpoEn9jNp03Qi9arO2crwguO4a/FZW02ikxxFmstSnTJn6x0DuABjmrWwUm1LVUkhwpABuHYEiTHzqWitFla5sOaDxWM8mrpHVjw7K5Ga0NpOlUcaZ+rqD9Un1+B18Fo6NMbFltLaEpYENuxkWnJX2h7VfpguMuGB4jX7lePIpdGWbA8fPg3bHuuUrskFomIByGs4KS1gIxIB2HEjvKTo8zSp6+yPcnyWtEkAdy7l0cwwQ0ZFzjuJjyCj1aLHeuBI1MEvHeMR3QpItFEkCad45CRePcpBB3IG012VLbC9pmmCJ1vcZ+M9/NKfTriMS6NQugHv/ACVlB2DmjQIqjTdra5h23nu8AiqWa9F6o9w9ks7P4Z8VaoOB3BAFP1RabzQXHbdcTyd/cEv6W8Dt0KjTtEOb/SSfBWIqCYvtJmI37M9x5JcHaOSAKkW1ut1ydRY+94ge5E9lN2Nx1Rx1kzH3ZjuCsnVRIF4STEAY6vMcwnLp2oAqmsqkGC4DVAEjvd8RzSv0fekv7U5hxLmnuwHgrHqt58EzbQ9rHFkF4yBiDigCLR0Y1nqQz+FoGPAQOaWbK4+s4PG8AfApdO1YCQ4EmIEGM/JSaZnb3oAgW+lds9efYd3dkoJ3TgizWk7KT/wlBSykZezutTCb7b5c4SZ7IwYOzsEXjx4pNTSTmtJfTwAkgyHfq4RBnFx16lNq1mOum9EZQ5uOIO3cobmOmRVMxEwTsx2algXTCtNsDS8OutY0xh65F0GRuxjuUM6RZDgS9pAmCDMYbeKftYqe2CNhbKrbTTJxilMDVBwOSTBInWHRrW2io8GS8AniMD7lX6WsdobWBp32jaKjySZGbThEe5W9ltF6o0wGkNymeKZ0xpttNxaJdUAkMaJLuOwLk5t/Z6MUqX0UfSSvXY5tLASAbwZenukQqqlTqYyJnHslwGWxTavSA1KtNtZgpOgRIgE6xr96sqVtswkPq02unIuAIWmNNOjL1FanQOix/wDa2fCOzkprnuJe2MBF3DPBQujVVrrPScwhzTMEGQe0RmrMWdt69Ha2r0I9I8/yY+0WZzbWbtNz4eHAzA1HACZz2LZ7UzSsFNsXWARknTKEqFSQmqJa4bQqWz6OrtNM3pDGFo7WIYXsMcYDmzuCu3GASSABrOQUe1UBUAa5wiZwwORG3eqE0QzZbT2ZqNIGPrEGbjhqG0g93AByz2SuHgvqSy4QYcS4vN3tY4YEO5pdahTfINUEgk5tMTh3ZHkjqU6RdJqAmZi9x370BRGNgq3abGvawsbdvNJvuFx7QT3uBjVBxTdp0XUcSBVLQWxF4mOzUBOrW9v3Qn6rbNBmo2BnDspI2HaR4IU/o18EVWF84C+DicsPckFEW0WG86/17WQZBBxaJpkgGf3Z+8plKwvDqR6wQzMBp+sN0jEzvB7lFv2LH6xo1ntEE4EY+Kl/pKhE9eIw2axI1bAUDonJFWpdBJyCTQqhwvMdImO8YFOXUgKxtpAOBJ4lTLLWBnUeMp3qhkktot1CCNiBUyNpz/prT/tP/CUE10lfcsdsfnFGoYnOGFBJlrozz7A6P9InezLkoNaxOkyKUZjB2Gca96uK1WNazmmNO0aONSoAdTf1z3LCvo13YivTIwPVt2C88btqh1jEEvYANfWGPFZrSnTeo6RQZ1Y9p2L+WQ8Vmq2kaz3h9R5qOBkXsW8slawt9k/zUdVNOoKYrUySQcO1Ic0hLo2ui8EyzrW+2YcEvojp+haqV3BlYDtUz7xtCg6f6OMfLhHxC86XE/dweljlcfaVGkarX3qlZrZbkGOmQMZWWrG+4vIEuxStMB9mxaYc+WnX2CMRiqylpTIOblrC7IQdWjmyZfdUj0D6MT/h9Fo1OeP6yfitcFjPRTVDrCC0yBUd8D8VtAuqPSOSXyYEkpaIoJIdva9zbrWMqNIIc15gO8DvUOjYDIvWeztE4xiSCMY7IxVogqFZVMsdaTNGy8QDjMzq3+/al07DUzLLODqIYcNXulWSCAK02SsCbvUBpOumb0b8RJwCNllrCYdRGAypnMa/WViiKAK51jrXgetpwNRpZGBkb22eaM2OtAHXBsGRdpiGiIjPip6CkYxZqVQetUvjZdAT6CS5u8oAKpVAGJTbLQ3fyKQ6yjVAHBBtmO0dwPmmBX9LqoNgtxH2FT8JQTfTFl3R9u/2X/hO9EpZSOadI+kPVSKcGocpkho2nFc/r1XOcXOcXOOs5qXpiqTVqHf8FALse5XCKSM5O2JeYRgJFc5cU8FZIuzV303NfTcWvbiHDMLpGgOm1nqtuW2KVQD1wD1b/I+C5oElxyUTxxl8kVGco9MuunGkaVauBQ/y2CJ1OM4n3LPXU/Xuw2Cb84iMI2g/BIIwRFKht27O3+hNx/R1WDBFdwk5Dss3hbxtSpneEfwj+5YD0IH/AA+0D/5DvwU1v2AnHEc8NexAySao2e5JdaANSYNM4T8c9WpIdQ2gE7flqQEnrt3z8lCnVkxHfj5KNcywE7/f6qds7BenX3eQTAjtL4AFR5jWQJOX7CafSqYRVqwcsW4Z/sTr17k65gGwb+zyySXEY4SNRwgDcgBVAvZILnVMM3nLPY0JyraSDEDPM5JuQY1gY6t+9Ie4HXjxH9yBDptDsezl84pq2UmXi4gkwBmRrwwvDai60zAkkb//AD4py1MJJjZv8igBllmpgREg6ySfeShTotzug4xrwRmidmYxzj8PFK6sY69ZEf8AigYp9oM6zug+SM1XYZ4idw/pTIpNE4CJygR+FK6sRq8PJICu6YvJ0fbpn/Jdnw4BBNdMwBo23R9kdnwQUy7Kiee61UuLnHMmVGquiD3FOpFQalsYiXCYA2ynw4ZqJRkm7kBmpoYMNgQgElBpEgkYDGEolEEMBNQCMNRw8t6AGCHVhKSSoZ2L0GmbHam7K2vL1G+S6EQTgIA7vJc59BT/AKi3DZUH4fyXSQT8z5qSwUyN+PDkhdYJwPNvmiN6cj4+aKSST2oy/XwQAZYwmSDPFvml0Q2cAZxzI80g03Y5+KVZ2mZOPPySAb6l0QZOHz+sidROAx5nH+pQOlukG0WUnOsdS2Oc661tNoJBgkzO4HkqjS3SijTbZ6rdG1a4q07ziGMmhTycHScxsy3osdGlfQM5kd5x8UfUtBm+BOeOfiqzSduslJ0Oo0/8u/Ja0QLwAGU7eRVo2w0MIpU90NCYmGKIMw6dWCZtgN4xGWweSl06TW4NaG8AAo9pdDsDjrGsDmECGHGIyngIOGGr5hLjHHExuQa/LbMfPaQvnX8f7kDEuE6wTujDDihdjWMeXvSiXYDzy5ow47yOJQIoungu6MtuP+nHiN6NI9Ir/wDC7aYI7IGP8TUallx6PPQTdYmMEuBw3Jms7UtWYirHJkqV1e8qNo44EbCpsJx6ExtwGQRgIMCMhMBKJyUElwwKTGdV9ALpp6RH7TDzDvJdSa7DZHz7K5R//PwgaRE59WeHrrqxvTg9o/kb5rI0FmdQnVMfkm3UzqbHADyRlzhP1hHAMw8UqjXIBvEu1Y3fgUwCDHbPAYI7Owg4tgbYCcFoGwpTa0kCCJRwIiaZovfTLabgHznhPcomkrJWcyzim9rXMi+IEOwEjhu4Ka94nMEnh5pEAGJEjhj4pNWitnVFb0i0J9IdeDsTSNPPAS9jpj+UjvKkaQ0cKj2PBIuwBDoCkNgA4jbqz57EpvGCTx9xQOMmuUNVqLjVa8VBcGJF788tqkV245HHDXCRfHz/AMp20Uhi6CTsF2TjvQlQm2xhzDqBnWYPkgRu8D/agROPVuz/AHfn8yjOr6t3NmHiixBB2WGGv5uoF24cNvgjJGppPe3zRseJ9XDeW4eKYjN+kl3+FWwxGDfxt3BBL9JzAdGWpshoNzHV/mN8kFEuy0efcTsUO03O/cpdR+YVdXK2kYol2BpxwwKmVDqCYs7pAIy9yfa1VHoT7Da2EkpZSCmICSdaUkOyUsaOnegB3at4/ZZ73LrzdWfiuNegOp9fbW/uwf6vzXZGtBwEH7uCyRqG8cfFNnV+fkllgg5QM8sEnCJz34eaYBOOqBw5/spVI4geXki2mMc9/vTlLPd870ANmST5HyRiidW3aUp1ImZE8YSDQnV4DNAhZpHZ4nYk9Uc8N+KLq8Zu+ARGkfZw7vNAwOpHPDn+SxPTzS9ejaGhtMuomkJcAew4lw9bVktwKJ4DeFmOklJtW19TWxouoYYdlr7+Z3xkeKiRePvkzNbpXVaGGiTVDXdZUlrI6r2JnAjtRrwC0No6RfXU6bWRTdQdVcXDtgXHECBlkolbonRbTqU6ZwfE45NBBPuhZh+lhWt9oNMEtbRqtA9q7TcMI3oST6LaRseiWnH2mjeeA2oMw31YxjPFW90lYvo3YrSxwqimym1rLpBeReElwMAZ4lXbNIV2sqEllWRg5uF2R8Nu9PgjXkp+lukn19C16jmhpNQNgHCBUGtBMafsZo6D6o59YJ73yglPvgmjkzLM92DGOedjQSoelNH1aYBqMLJOAdg7ku8aCdNlo5HsCSBmYXM/SLSLnzqYRPfgsI+pc560by9MowcrMzZnC6ITvWhNMA1A9yXHHwXejiFCpKMpN+NSQahOwIAWSiPgiB3oqgwxOCQzo/oGj6VaS2YNLGdt5q7RtIB5/muPegmiRWrPDSGOYRxIIPuXYQ0/M+SxRq1VBgfM6uaTlmPnmjIPzPkkuHP53KhAbTiDAwGz809TedZ17ExdGGUd3kl02iRiPDyQBmH9JqD7RVo9TUD2F7L3YuPcwgGOYzUuz26k9vWsD3DOeyCNeRiDxUbTOi5NYUiKZc5xMD1iQQZ55qDYrDUYDTqV+26SLp7REATjif8AhIaJ7dJsAqE0qoDC0SQyKl4HIxqu49yj23pBTa1zhRc6MYLmCTxIT+kKf1Lh+033OVfYaRj64TBypmA7ZJIJ5JhwkRqXTUtqNnR75LgAb7MJMTg1WvSMgWtoFCuS6m0Gqym59CA50NMTBxOrWEz9GZLTEicOa1VoAmJI4Oj4hAXXRnekD61KgW0aL69VzSG3WOhu8kDDcNaxPQbo1XZVLqtmrMmm8AvaWiS2MfELqpYMcXHV6x/uQpmDgTjqJn4ojx0DlbKT6HUaLgYS2IIIlrjrUZthqNm7SLZ2NwWk687PDLxQNY/I/NTQbsxXpBa4aMAcIJqNmRBzKNPelN02Fuqarfc5BZT7NI9EHorUHVFgMhriFk+l1lBqVWubIczlBzWp6OPh9VuAiMBk3PCeSqenFCDfgEFpBnJcyWuc6b2wM5ZQJLQcE5B3LqXRz0fWC02SjWv1ab3NxuOFwnXgQVIZ6NbAwAVbRVc4esWloYOYOpeqeYzknJET8wuk2/opYKZ7Ie6facZGzKExS0fQZgyztw1kSeZW0cEpcmMsyjwYiw6LtFYgU6ZI2xDeaudFdH2gtdWN92d39XvWlNtqhxZTAhrDhqvEgfAlJ0NYrzmAYwBO5aRxRjdkPI2uDSejcuFqe04NLSQ0DCeyJ5BdCunu+d6x3RmmGW4ADOmfnwWzAE4ObPcvPvl/p3/1X4FBx+H/ACkwfn/lOikYjCPd4IhQOo+7yTEIg6p8c+aUxpkZx3oxQO7w8kqnQAxMTOoBIDOaQtU1Krab2GoHEBhPanhKg2e2uL3U3APewAlzYuAkuF3LMXRI3qT0n6GOtbr4tTqBDg5pa3tMI3yldHuhxs1MsNfrXFxJeWwSSZ2oX+lOvA3bq56pxIEB7cNuaTTY1pwmpOWppBxHFWVt6POfTdT60NJIMxlE796Kl0ee1gb10kCJu7DIOepMVoq6lTtNx7JIgRgRPvWorRO/v8lVUejxkdZWvtDr0BsGeM5K2q0JJM/PNKwY0SOO7HySA4Cfn4KQKA15pJoNnXzKBMjSMNvzuRkjZy2clINIb+ZSTRG/mmIxvpP/AOjpD96PwuQSPSubtmoAfa//AJPmgsMnZvDordFtP0gbI1YMG4bVP6SaPbUpkOyIzUayv+uGF0HIHM+Sm9J7cynZ3veYAGaw9Qvfwb+l5gVfRkVuoNOm5odScWHA4iJDsDBwOzNaOx6IqODS9wcRuhreAVZ0SswZa69GZDqbXjfBgnxC3DWhogL0ceVuC+zz8uLWbXgzVbQLQSTiTtVFpGxspk690LZ2yoViOk1pDL0mJ16+5dGKcn2znyQj9GZZpB5NZrGwT2QdgEme+YV90WpQ7ATtOpZzQVofVL4bLScBGreda6BoOz3QBGPuW03Ub+yErkkTbA2LfZzta4cgStYRnnE71nbHZKZtdKp17WvYCBS/WfLXSfHwWjcGyduwDFeau2d18ISRrkyP4kjfJ/rRlzZyM7onkMUmB7Ljwn4gJisMEjEl3J6UTrk/1qM2pRJgTP8ADHiRCcbRa7ISN5EeEoCx0E7T/UhJwz/qTBazXd7i34pfVsGbSQdRaCPAIAkBh1O9/mjx9rwUVlSicG3TtDQDB3gJZDcxTnuCBDpn2vBJIPtYcE2XfuyOXmki1MyvBp2HB3JAx4g7Ukg7U2a438imqltYPWcGfxYTzQA8Wnb7kLp2qILfTOTw6PZx9yULU0+rigDHelo/U2cftn3IJv0pvaaNAGesvkt2RGPvCC58nyOjH8SLS0eSb1Rzi7Y0kY7ARjxx/J3TFhFahUovkyNWMIILXJFNJsw9Pkkp8dMvuiehyxtGq8EVWM6skn12ACDxMArR1n4FBBXBJKkGSTk7ZTW60ACTJ1QNa5V0+t2YnE4ADV360EF0Q4TOeXLHeg83AAIO1dI0ZSPq69ZQQWmT4omHbE6K0bVfbHWkXerY8tOPawZGXetN9FdqOvInscoRoLgj5/TslzQ4OsgABgPEwBwhJNJx9aHcT2eUe9BBVZFAfQJwc4EbABCbdYGcTqJMvHAmSgglYUGaLogVD3x8ITf0Jhkua0naTJ8UEEWFBVbNsI3S7Ed+fikNbWBxqUnDfg4d8/BBBFjpAk5OM8HiOYgppw1AU2g7SD4z8EEEbMVIQ6iMPrQP+4fgQhToUWyQ9gJzILQT35oIJWx6oBZS1VWjg4JD20znWYRvcPNBBGzHoih6X6BNrDDSr029UHEgmb0xyyQQQWUlyaRbSpH/2Q=="}}/>
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+      </Link>
+      <Text style={style.texto}>Douglas</Text>
+      <Text style={style.texto}>33 anos de idade</Text>
+      <Text style={style.texto}>douglas@gmail.com</Text>
+      
 
-export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+<View style={style.botoes}>
+
+
+            <TouchableOpacity style={style.botao} onPress={()=>setContador(contador+1)}>
+        <Text style={style.textoBotao}>❤️ {contador}</Text>
+          </TouchableOpacity>
+            <TouchableOpacity style={style.botao} onPress={()=>setAdd(add+1)}>
+              <Text style={style.textoBotao}>🫂 {add}</Text>
+            </TouchableOpacity>
+              <TouchableOpacity style={style.botao} onPress={()=>{if(add>0){setAdd(add-1)}}}>
+        <Text style={style.textoBotao}>❌</Text>
+      </TouchableOpacity>
+      </View>
+      </View>
+
+  )
 }
 
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+const style = StyleSheet.create({
+  container:{
+    flex: 1,
+    alignItems: "center",
+    justifyContent:"center"
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  texto:{
+    fontSize:20,
+    color:"gray",
+    fontFamily: "roboto",
+    fontWeight: "bold"
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  imagem:{
+    height:200,
+    width:180,
+    borderRadius:80,
+    margin:10, 
+    borderColor:"gray",
+    borderWidth:2
   },
+  botao:{
+    backgroundColor:"pink",
+    width:70,
+    height:20,
+    borderRadius:6,
+    margin:10, 
+    flexDirection:"row"
+  }, 
+  textoBotao:{
+    color:"black",
+    fontWeight:"bold",
+    textAlign:"center",
+    margin:"auto"
+  },
+botoes:{
+  flexDirection:"row"
+}
 });
